@@ -26,10 +26,11 @@ public class PatientService {
     @Transactional
     public void deletePatient(Long patientId)
     {
-        Patient patient=patientRepository.findById(patientId).orElseThrow();
-        patient.setInsurance(null);
-         patientRepository.delete(patient);
+        Patient patient = patientRepository.findById(1L).orElseThrow();
+        patientRepository.deleteById(patientId);
     }
+
+
 }
 
 

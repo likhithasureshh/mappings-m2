@@ -41,6 +41,7 @@ public class PatientTest {
 
 
 //        patientService.testPatientTransaction();
+//        patientService.deletePatient(1L);
         patientService.deletePatient(1L);
     }
 

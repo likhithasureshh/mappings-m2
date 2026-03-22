@@ -22,7 +22,7 @@ public class Doctor {
     private String email;
     private LocalDateTime createdAt;
 
-    @OneToMany(mappedBy = "doctor")
+    @OneToMany(mappedBy = "doctor",cascade = CascadeType.ALL,orphanRemoval = true)
     private List<Appointments> appointmentsList = new ArrayList<>();
 
     @OneToOne(mappedBy = "headDoctor")

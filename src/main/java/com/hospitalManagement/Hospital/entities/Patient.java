@@ -27,11 +27,11 @@ public class Patient {
     @CreationTimestamp
     LocalDate createdAt;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn
     private Insurance insurance;
 
-    @OneToMany(mappedBy = "patient")
+    @OneToMany(mappedBy = "patient",cascade = CascadeType.ALL)
     private List<Appointments> appointmentsList = new ArrayList<>();
 
 }

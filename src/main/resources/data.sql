@@ -32,3 +32,19 @@ VALUES ('James Jackson', 'james@example.com', 'B_POSITIVE', 'MALE', 38, CURRENT_
 
 INSERT INTO patient (name, email, blood_group_type, gender, age, created_at)
 VALUES ('Isabella White', 'isabella@example.com', 'O_NEGATIVE', 'FEMALE', 29, CURRENT_DATE);
+
+-- ========================
+-- INSERT APPOINTMENTS (ID removed)
+-- ========================
+
+
+
+INSERT INTO doctor (name, specialization, email, created_at) VALUES
+                                                                 ('Dr. John Smith', 'Cardiology', 'john.smith@gmail.com', CURRENT_TIMESTAMP),
+                                                                 ('Dr. Alice Brown', 'Neurology', 'alice.brown@gmail.com', CURRENT_TIMESTAMP),
+                                                                 ('Dr. Robert Wilson', 'Orthopedics', 'robert.wilson@gmail.com', CURRENT_TIMESTAMP);
+
+
+INSERT INTO appointments (patient_id, doctor_id, appointment_time) VALUES
+                                                                       (1, 3, CURRENT_TIMESTAMP),
+                                                                       (2, 2, CURRENT_TIMESTAMP);
