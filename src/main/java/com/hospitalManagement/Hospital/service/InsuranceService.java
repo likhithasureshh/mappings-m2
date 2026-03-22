@@ -19,4 +19,14 @@ public class InsuranceService {
         patient.setInsurance(insurance);
         return insurance;
     }
+
+    @Transactional
+    public Patient updateInsuranceForPatient(Long patientId)
+    {
+        Patient patient = patientRepository.findById(patientId).orElseThrow();
+
+        patient.setInsurance(null);
+
+        return patient;
+    }
 }

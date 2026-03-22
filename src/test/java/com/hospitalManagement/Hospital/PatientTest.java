@@ -3,6 +3,7 @@ package com.hospitalManagement.Hospital;
 import com.hospitalManagement.Hospital.dtos.BloodGroupStats;
 import com.hospitalManagement.Hospital.dtos.CPatientInfo;
 import com.hospitalManagement.Hospital.dtos.IPatientInfo;
+import com.hospitalManagement.Hospital.entities.Patient;
 import com.hospitalManagement.Hospital.repository.PatientRepository;
 import com.hospitalManagement.Hospital.service.PatientService;
 import org.junit.jupiter.api.Test;
@@ -42,7 +43,12 @@ public class PatientTest {
 
 //        patientService.testPatientTransaction();
 //        patientService.deletePatient(1L);
-        patientService.deletePatient(1L);
+//        patientService.deletePatient(1L);
+    List<Patient> patients = patientRepository.findAll();
+    for(var p: patients)
+    {
+        System.out.println(p);
+    }
     }
 
 }

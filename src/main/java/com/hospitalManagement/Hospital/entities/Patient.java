@@ -4,6 +4,7 @@ import com.hospitalManagement.Hospital.enums.BloodGroupType;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Data;
+import lombok.ToString;
 import lombok.experimental.FieldDefaults;
 import org.hibernate.annotations.CreationTimestamp;
 
@@ -27,11 +28,13 @@ public class Patient {
     @CreationTimestamp
     LocalDate createdAt;
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne(cascade = CascadeType.ALL,orphanRemoval = true)
     @JoinColumn
+    @ToString.Exclude
     private Insurance insurance;
 
-    @OneToMany(mappedBy = "patient",cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "patient",cascade = CascadeType.ALL,fetch = FetchType.LAZY)
+    @ToString.Exclude
     private List<Appointments> appointmentsList = new ArrayList<>();
 
 }
