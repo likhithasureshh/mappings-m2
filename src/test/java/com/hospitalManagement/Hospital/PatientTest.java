@@ -4,6 +4,7 @@ import com.hospitalManagement.Hospital.dtos.BloodGroupStats;
 import com.hospitalManagement.Hospital.dtos.CPatientInfo;
 import com.hospitalManagement.Hospital.dtos.IPatientInfo;
 import com.hospitalManagement.Hospital.repository.PatientRepository;
+import com.hospitalManagement.Hospital.service.PatientService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -14,6 +15,8 @@ import java.util.List;
 public class PatientTest {
     @Autowired
     private PatientRepository patientRepository;
+    @Autowired
+    private PatientService patientService;
     @Test
     void myTests()
     {
@@ -34,7 +37,13 @@ public class PatientTest {
 //        {
 //            System.out.println(b);
 //        }
-        System.out.println(patientRepository.updatePatientNameById("Likitha",1L));
+//        System.out.println(patientRepository.updatePatientNameById("Likitha",1L));
+
+
+//        patientService.testPatientTransaction();
+        patientService.deletePatient(1L);
     }
 
 }
+
+

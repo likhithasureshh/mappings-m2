@@ -3,11 +3,15 @@ package com.hospitalManagement.Hospital.entities;
 import com.hospitalManagement.Hospital.enums.BloodGroupType;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
+import lombok.Data;
 import lombok.experimental.FieldDefaults;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
+@Data
 @Entity
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class Patient {
@@ -22,5 +26,12 @@ public class Patient {
     Integer age;
     @CreationTimestamp
     LocalDate createdAt;
+
+    @OneToOne
+    @JoinColumn
+    private Insurance insurance;
+
+    @OneToMany(mappedBy = "patient")
+    private List<Appointments> appointmentsList = new ArrayList<>();
 
 }
